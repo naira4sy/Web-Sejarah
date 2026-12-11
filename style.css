@@ -1,0 +1,481 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Fredoka,sans-serif;color:#fff;background-color:#1d4a63;
+ background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:36px 36px}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;text-align:center;overflow:hidden;
+ background:url(assets/latar.jpg) center/cover,radial-gradient(circle at 50% 40%,#3b8f9e,#163a52 70%)}
+.pill{display:inline-block;border:2px solid #fff;border-radius:30px;background:linear-gradient(#d95cf0,#8b46d9);color:#fff;font:500 16px Fredoka,sans-serif;padding:7px 20px;text-decoration:none;cursor:pointer;margin:3px}
+.oranye{background:linear-gradient(#ffb45c,#f2703a)}
+.putih{background:#fff;color:#7b34c9;border-color:#c77dff}
+.note{position:absolute;background:#ffd84d;color:#3a2c00;padding:24px 18px;box-shadow:4px 10px 14px #0006;cursor:grab;touch-action:none;user-select:none}
+.n1{top:9%;left:8%;rotate:-7deg}.n2{top:14%;right:8%;rotate:6deg;background:#9ef0c4}
+.pilih{outline:2px solid #c77dff}
+.pill{display:inline-block;border:2px solid #fff;border-radius:30px;background:linear-gradient(#d95cf0,#8b46d9);color:#fff;font:500 16px Fredoka,sans-serif;padding:7px 20px;text-decoration:none;cursor:pointer;margin:3px}
+.oranye{background:linear-gradient(#ffb45c,#f2703a)}
+.putih{background:#fff;color:#7b34c9;border-color:#c77dff}
+.note{position:absolute;background:#ffd84d;color:#3a2c00;padding:24px 18px;box-shadow:4px 10px 14px #0006;cursor:grab;touch-action:none;user-select:none}
+.n1{top:9%;left:8%;rotate:-7deg}.n2{top:14%;right:8%;rotate:6deg;background:#9ef0c4}
+.stiker{bottom:12%;right:12%;background:none;box-shadow:none;font-size:72px}
+.geser{opacity:.8;font-size:14px}
+section{max-width:1050px;margin:auto;padding:80px 20px}
+.profil{display:flex;flex-wrap:wrap;align-items:center;justify-content:center}
+.jendela{flex:1 1 420px;background:#fff;color:#2b2150;border:5px solid #c77dff;border-radius:22px;padding:32px 44px 32px 28px}
+.jendela h2{font-size:clamp(44px,8vw,90px);color:#5aa9ff;width:fit-content;max-width:100%;padding:0 8px;margin:14px 0}
+.bio{font:14px/1.7 'Space Mono',monospace;border:2px dashed #c77dff;border-radius:12px;padding:16px;margin:8px 0 16px}
+.pilih{position:relative}
+.pilih::before,.pilih::after{content:"";position:absolute;width:11px;height:11px;background:#fff;border:2px solid #8b46d9}
+.pilih::before{top:-6px;left:-6px}.pilih::after{bottom:-6px;right:-6px}
+h1{font-size:clamp(34px,7vw,84px);line-height:1.2;max-width:1000px;padding:0 12px}
+h1 .kata{display:inline-block;white-space:nowrap}
+h1 .huruf{display:inline-block;color:#5fe0a0;text-shadow:0 3px #237a55,0 6px #237a55,0 12px 14px #0008;transition:translate .2s}
+h1 .kata:nth-of-type(even) .huruf{color:#ffb3c1;text-shadow:0 3px #b45d72,0 6px #b45d72,0 12px 14px #0008}
+h1 .huruf:hover{translate:0 -10px;outline:2px solid #c77dff}
+.hero{padding:70px 16px}
+.identitas{font-size:14px}
+.foto{width:min(360px,86vw);background:#fff;color:#2b2150;padding:10px;rotate:-2deg;box-shadow:0 18px 30px #0007;font-size:13px}
+img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+main{max-width:1000px;margin:auto;padding:40px 16px;display:grid;gap:34px}
+section{background:#fff;color:#2b2150;border:5px solid #c77dff;border-radius:22px;padding:24px;line-height:1.5}
+h2{display:inline-block;background:linear-gradient(#d95cf0,#8b46d9);color:#fff;border-radius:30px;padding:4px 22px;margin-bottom:18px;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.box{border:2px dashed #c77dff;border-radius:12px;padding:16px}
+.kritis{margin-top:10px;background:#ffd84d;color:#3a2c00;padding:10px;font-size:14px;box-shadow:3px 6px 8px #0003}
+svg{width:100%;height:auto}
+a{color:#6a2fc0;word-break:break-word}
+li{margin-left:20px}
+#tombol button{border:2px solid #8b46d9;background:#fff;color:#6a2fc0;border-radius:30px;padding:7px 18px;margin:4px;font:500 15px Fredoka,sans-serif;cursor:pointer}
+#tombol button[aria-pressed=true]{background:#8b46d9;color:#fff}
+@media(max-width:700px){.note{display:none}}
+
+/* ==========================
+   HISTORY SECTION
+========================== */
+
+.history-section {
+    width: 90%;
+    max-width: 1100px;
+    margin: 80px auto;
+    padding: 35px;
+    background: #ffffff;
+    border: 3px solid #c46aef;
+    border-radius: 25px;
+    box-shadow: 0 12px 35px #0002;
+}
+
+/* HEADING */
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-label {
+    color: #a53bdb;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: #173c50;
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.section-heading p {
+    color: #71818b;
+    font-size: 13px;
+}
+
+/* ==========================
+   ROUTE CARD
+========================== */
+
+.route-card {
+    background: #f9f5ff;
+    border: 1px solid #e6c4fa;
+    border-radius: 20px;
+    padding: 25px;
+}
+
+.route-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.route-title span {
+    background: #a83bd9;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.route-title h3 {
+    color: #203d4d;
+    font-size: 18px;
+}
+
+.route-subtitle {
+    color: #71818b;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* ROUTE MAP */
+
+.route-map {
+    position: relative;
+    height: 280px;
+    margin-top: 15px;
+}
+
+.route-svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.route-line {
+    fill: none;
+    stroke: url(#routeGradient);
+    stroke-width: 4;
+    stroke-dasharray: 12 9;
+    animation: routeMove 15s linear infinite;
+}
+
+.route-line-bottom {
+    opacity: 0.7;
+}
+
+@keyframes routeMove {
+    to {
+        stroke-dashoffset: -210;
+    }
+}
+
+.route-dot {
+    fill: #135b4c;
+    stroke: white;
+    stroke-width: 3;
+}
+
+/* LOCATION BUTTONS */
+
+.location {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+.arab {
+    left: 9.4%;
+    top: 53.7%;
+}
+
+.persia {
+    left: 35.6%;
+    top: 35.2%;
+}
+
+.gujarat {
+    left: 59.4%;
+    top: 42.6%;
+}
+
+.nusantara {
+    left: 90.6%;
+    top: 53.7%;
+}
+
+.location-dot {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: #145d4b;
+    border: 3px solid white;
+    box-shadow: 0 0 0 3px #145d4b30;
+    transition: 0.3s;
+}
+
+.location-name {
+    color: #203d4d;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.location:hover .location-dot,
+.location.active .location-dot {
+    background: #a83bd9;
+    box-shadow: 0 0 0 7px #a83bd930;
+    transform: scale(1.2);
+}
+
+/* LOCATION INFORMATION */
+
+.location-info {
+    background: white;
+    border-left: 4px solid #a83bd9;
+    padding: 18px 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px #00000008;
+    transition: 0.3s;
+}
+
+.info-number {
+    color: #a83bd9;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.location-info h3 {
+    color: #173c50;
+    margin: 5px 0;
+}
+
+.location-info p {
+    color: #71818b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.route-note {
+    color: #71818b;
+    font-size: 11px;
+    margin-top: 18px;
+}
+
+.route-note span {
+    color: #a83bd9;
+}
+
+/* ==========================
+   THEORY CARDS
+========================== */
+
+.theory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.theory-card {
+    background: white;
+    border: 1.5px solid #e7c8fa;
+    border-radius: 18px;
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.35s ease;
+}
+
+.theory-card::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 5px;
+    top: 0;
+    left: 0;
+    background: linear-gradient(
+        90deg,
+        #9f3bd5,
+        #e4a3f5
+    );
+}
+
+.theory-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px #8134a320;
+    border-color: #bd65e5;
+}
+
+.theory-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.theory-number {
+    font-size: 12px;
+    font-weight: 700;
+    color: #a83bd9;
+}
+
+.theory-tag {
+    font-size: 9px;
+    font-weight: 700;
+    background: #f5e6ff;
+    color: #9939c5;
+    padding: 6px 9px;
+    border-radius: 20px;
+}
+
+.theory-icon {
+    width: 55px;
+    height: 55px;
+    background: #f7edff;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    font-size: 27px;
+    margin: 22px 0 15px;
+}
+
+.theory-card h3 {
+    color: #173c50;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.theory-text {
+    font-size: 13px;
+    color: #566875;
+    line-height: 1.8;
+    min-height: 95px;
+}
+
+/* CRITICAL NOTE */
+
+.critical-note {
+    background: #fff2b5;
+    border-left: 4px solid #e8b83b;
+    border-radius: 8px;
+    padding: 13px;
+    margin-top: 15px;
+}
+
+.critical-note strong {
+    font-size: 12px;
+    color: #76520c;
+}
+
+.critical-note p {
+    font-size: 11px;
+    color: #705c2d;
+    line-height: 1.7;
+    margin-top: 5px;
+}
+
+/* DETAIL BUTTON */
+
+.detail-button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 11px;
+    border: none;
+    border-radius: 10px;
+    background: #a83bd9;
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.detail-button:hover {
+    background: #7e27ae;
+}
+
+.detail-button span {
+    margin-left: 5px;
+}
+
+/* EXTRA INFO */
+
+.extra-info {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: 0.35s ease;
+}
+
+.extra-info p {
+    overflow: hidden;
+    color: #566875;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.theory-card.expanded .extra-info {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 15px;
+}
+
+/* ==========================
+   SCROLL REVEAL
+========================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media (max-width: 800px) {
+
+    .theory-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .history-section {
+        width: 94%;
+        padding: 20px;
+    }
+
+    .route-card {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .theory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .route-map {
+        height: 200px;
+    }
+
+    .location-name {
+        font-size: 10px;
+    }
+
+    .location-dot {
+        width: 18px;
+        height: 18px;
+    }
+
+    .route-title h3 {
+        font-size: 15px;
+    }
+
+    .theory-text {
+        min-height: auto;
+    }
+}
