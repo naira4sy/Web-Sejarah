@@ -1,147 +1,186 @@
-// Judul dipecah per huruf, kata tetap utuh
-const judul=document.getElementById('judul');
-judul.setAttribute('aria-label',judul.textContent);
-judul.innerHTML=judul.textContent.split(' ').map(k=>`<span class="kata" aria-hidden="true">${[...k].map(h=>`<span class="huruf">${h}</span>`).join('')}</span>`).join(' ');
 
-// Catatan tempel bisa digeser
-document.querySelectorAll('.note').forEach(el=>{
-  let x=0,y=0,ax,ay;
-  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);ax=e.clientX-x;ay=e.clientY-y;};
-  el.onpointermove=e=>{
-    if(!el.hasPointerCapture(e.pointerId))return;
-    x=e.clientX-ax;y=e.clientY-ay;
-    el.style.transform=`translate(${x}px,${y}px)`;
-  };
-});
+// DATA TEORI KEDATANGAN ISLAM
+const theories = {
+  arab: {
+    index: "01 / 03",
+    era: "TEORI ARAB / MAKKAH",
+    symbol: "☪",
+    title: "Teori Arab / Makkah",
+    description: "Teori ini menyatakan Islam datang langsung dari Arab melalui pedagang dan hubungan dengan masyarakat Nusantara.",
+    evidence: "Pedagang Arab melakukan perdagangan dengan masyarakat Nusantara. Salah satu tokoh pendukung teori ini adalah Buya Hamka.",
+    critical: "Kehadiran pedagang Arab sejak awal belum otomatis membuktikan bahwa penduduk setempat telah memeluk Islam secara luas."
+  },
 
-// Saluran penyebaran
-const saluran={
- 'Perdagangan':'Pedagang Muslim singgah di pelabuhan seperti Pasai dan Malaka sambil memperkenalkan Islam.',
- 'Perkawinan':'Pedagang atau ulama menikah dengan penduduk setempat sehingga terbentuk keluarga Muslim.',
- 'Pendidikan':'Pesantren mendidik santri, misalnya di Ampel Denta yang diasuh Sunan Ampel.',
- 'Kesenian':'Sunan Kalijaga dikenal memakai wayang dan tembang untuk berdakwah.',
- 'Tasawuf':'Ajaran sufi mudah diterima; salah satu tokohnya Hamzah Fansuri di Aceh.',
- 'Politik':'Ketika penguasa memeluk Islam, banyak rakyat mengikuti. Kerajaan seperti Demak mendukung dakwah.'
+  gujarat: {
+    index: "02 / 03",
+    era: "TEORI GUJARAT",
+    symbol: "◇",
+    title: "Teori Gujarat",
+    description: "Teori Gujarat mengaitkan kedatangan Islam ke Nusantara dengan pedagang Muslim dari Gujarat, India.",
+    evidence: "Materi mengaitkannya dengan aktivitas perdagangan dan kemiripan batu nisan Sultan Malik al-Saleh.",
+    critical: "Bukti nisan belum tentu menunjukkan asal pendakwah. Kemiripan bentuk perlu dibandingkan dengan bukti lain."
+  },
+
+  persia: {
+    index: "03 / 03",
+    era: "TEORI PERSIA",
+    symbol: "✧",
+    title: "Teori Persia",
+    description: "Teori Persia menghubungkan kedatangan Islam dengan pengaruh tradisi dan tasawuf dari Persia.",
+    evidence: "Dalam materi, teori ini dikaitkan dengan Hoesein Djajadiningrat serta kemiripan tradisi dan unsur tasawuf.",
+    critical: "Kemiripan budaya dapat menyebar melalui perantara, sehingga belum tentu membuktikan asal kedatangan secara langsung."
+  }
 };
-const wadah=document.getElementById('tombol'),isi=document.getElementById('isi');
-Object.entries(saluran).forEach(([nama,teks],i)=>{
-  const b=document.createElement('button');
-  b.textContent=nama;
-  b.onclick=()=>{
-    [...wadah.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
-    isi.textContent=nama+': '+teks;
-  };
-  wadah.appendChild(b);
-  if(!i)b.click();
+
+
+// FUNGSI KLIK TEORI
+let theoryTabs = document.querySelectorAll(".theory-tab");
+
+theoryTabs.forEach(function(tab) {
+  tab.addEventListener("click", function() {
+
+    let data = theories[tab.dataset.theory];
+
+    theoryTabs.forEach(function(item) {
+      item.classList.remove("active");
+      item.setAttribute("aria-selected", "false");
+    });
+
+    tab.classList.add("active");
+    tab.setAttribute("aria-selected", "true");
+
+    document.getElementById("theoryEra").textContent = data.era;
+    document.getElementById("theoryIndex").textContent = data.index;
+    document.getElementById("theorySymbol").textContent = data.symbol;
+    document.getElementById("theoryTitle").textContent = data.title;
+    document.getElementById("theoryDescription").textContent = data.description;
+    document.getElementById("theoryEvidence").textContent = data.evidence;
+    document.getElementById("theoryCritical").textContent = data.critical;
+
+  });
 });
 
-/* ==========================
-   INTERAKSI JALUR
-========================== */
 
-let locations = {
-    arab: {
-        title: "Arab",
-        number: "01",
-        description: "Arab menjadi salah satu wilayah yang dikaitkan dengan jalur kedatangan Islam ke Nusantara melalui aktivitas perdagangan."
-    },
+// DATA SALURAN PENYEBARAN ISLAM
+const channels = {
+  trade: {
+    icon: "⚓",
+    title: "Perdagangan",
+    text: "Pedagang Muslim menyebarkan Islam melalui hubungan dagang dan interaksi dengan masyarakat setempat.",
+    example: "Pedagang Arab, Persia, dan Gujarat."
+  },
 
-    persia: {
-        title: "Persia",
-        number: "02",
-        description: "Persia dikaitkan dengan teori kedatangan Islam berdasarkan kemiripan tradisi dan perkembangan tasawuf."
-    },
+  marriage: {
+    icon: "◇",
+    title: "Perkawinan",
+    text: "Hubungan perkawinan antara pedagang Muslim dan penduduk lokal membantu membentuk keluarga serta komunitas Muslim.",
+    example: "Pernikahan dengan keluarga bangsawan atau masyarakat setempat."
+  },
 
-    gujarat: {
-        title: "Gujarat",
-        number: "03",
-        description: "Gujarat, India, dikaitkan dengan teori kedatangan Islam melalui perdagangan Muslim dan kemiripan batu nisan."
-    },
+  education: {
+    icon: "▤",
+    title: "Pendidikan",
+    text: "Pendidikan menjadi saluran penyebaran Islam melalui kegiatan belajar dan pengajaran agama.",
+    example: "Pesantren dan surau."
+  },
 
-    nusantara: {
-        title: "Nusantara",
-        number: "04",
-        description: "Nusantara menjadi wilayah tujuan penyebaran Islam melalui berbagai jalur perdagangan dan interaksi masyarakat."
+  sufism: {
+    icon: "☾",
+    title: "Tasawuf",
+    text: "Ajaran tasawuf membantu penyebaran Islam melalui pendekatan spiritual.",
+    example: "Ajaran para wali dan ulama sufi."
+  },
+
+  culture: {
+    icon: "♬",
+    title: "Seni dan budaya",
+    text: "Islam disebarkan melalui kesenian dan budaya lokal dengan penyesuaian terhadap tradisi masyarakat.",
+    example: "Wayang dan gamelan."
+  },
+
+  politics: {
+    icon: "♜",
+    title: "Kekuasaan politik",
+    text: "Islam berkembang melalui kerajaan-kerajaan Islam yang memiliki pengaruh dalam kehidupan masyarakat.",
+    example: "Kerajaan Demak dan Samudra Pasai."
+  }
+};
+
+
+// FUNGSI KLIK SALURAN
+let channelItems = document.querySelectorAll(".channel-item");
+
+channelItems.forEach(function(item) {
+  item.addEventListener("click", function() {
+
+    let data = channels[item.dataset.channel];
+
+    channelItems.forEach(function(button) {
+      button.classList.remove("active");
+    });
+
+    item.classList.add("active");
+
+    document.getElementById("channelDetailIcon").textContent = data.icon;
+    document.getElementById("channelDetailTitle").textContent = data.title;
+    document.getElementById("channelDetailText").textContent = data.text;
+    document.getElementById("channelDetailExample").textContent = data.example;
+
+  });
+});
+
+
+// ANIMASI SAAT BAGIAN MUNCUL
+let revealObserver = new IntersectionObserver(function(entries) {
+
+  entries.forEach(function(entry) {
+
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      revealObserver.unobserve(entry.target);
     }
-};
 
-let locationButtons = document.querySelectorAll(".location");
+  });
 
-locationButtons.forEach(function(button) {
-
-    button.addEventListener("click", function() {
-
-        let selected = button.dataset.location;
-        let info = locations[selected];
-
-        // Menghapus status aktif sebelumnya
-        locationButtons.forEach(function(item) {
-            item.classList.remove("active");
-        });
-
-        // Menambahkan status aktif
-        button.classList.add("active");
-
-        // Mengubah informasi
-        document.getElementById("locationTitle").textContent = info.title;
-
-        document.getElementById("locationDescription").textContent = info.description;
-
-        document.querySelector(".info-number").textContent =
-            info.number + " / PERJALANAN";
-
-    });
-
+}, {
+  threshold: 0.12
 });
-
-
-/* ==========================
-   INTERAKSI KARTU TEORI
-========================== */
-
-let detailButtons = document.querySelectorAll(".detail-button");
-
-detailButtons.forEach(function(button) {
-
-    button.addEventListener("click", function() {
-
-        let card = button.closest(".theory-card");
-
-        card.classList.toggle("expanded");
-
-        if (card.classList.contains("expanded")) {
-            button.innerHTML = 'Tutup detail <span>↑</span>';
-        } else {
-            button.innerHTML = 'Baca selengkapnya <span>↗</span>';
-        }
-
-    });
-
-});
-
-
-/* ==========================
-   SCROLL REVEAL
-========================== */
 
 let revealElements = document.querySelectorAll(".reveal");
 
-let observer = new IntersectionObserver(function(entries) {
-
-    entries.forEach(function(entry) {
-
-        if (entry.isIntersecting) {
-
-            entry.target.classList.add("show");
-
-        }
-
-    });
-
-}, {
-    threshold: 0.15
+revealElements.forEach(function(element) {
+  revealObserver.observe(element);
 });
 
-revealElements.forEach(function(element) {
-    observer.observe(element);
+
+// PROGRESS BAR HALAMAN
+window.addEventListener("scroll", function() {
+
+  let maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+
+  let progress = 0;
+
+  if (maxScroll > 0) {
+    progress = (window.scrollY / maxScroll) * 100;
+  }
+
+  document.getElementById("readingProgress").style.width = progress + "%";
+
+});
+
+
+// MENU NAVIGASI HP
+let menuToggle = document.getElementById("menuToggle");
+let navigation = document.getElementById("navigation");
+
+menuToggle.addEventListener("click", function() {
+  navigation.classList.toggle("open");
+});
+
+navigation.querySelectorAll("a").forEach(function(link) {
+
+  link.addEventListener("click", function() {
+    navigation.classList.remove("open");
+  });
+
 });
